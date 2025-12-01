@@ -1,0 +1,38 @@
+model:
+  name: mnist_cnn_int8_demo
+  input_shape: [28, 28, 1]
+  data_format: NHWC
+
+layers:
+  - type: conv2d
+    name: conv0
+    filters: 8
+    kernel: [3, 3]
+    strides: [1, 1]
+    padding: SAME
+    activation: RELU
+
+  - type: maxpool2d
+    name: pool0
+    pool: [2, 2]
+    strides: [2, 2]
+    padding: VALID
+
+  - type: conv2d
+    name: conv1
+    filters: 16
+    kernel: [3, 3]
+    strides: [1, 1]
+    padding: SAME
+    activation: RELU
+
+  - type: maxpool2d
+    name: pool1
+    pool: [2, 2]
+    strides: [2, 2]
+    padding: VALID
+
+  - type: dense
+    name: dense0
+    units: 10
+    activation: NONE   # logits

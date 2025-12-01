@@ -1,0 +1,12 @@
+seed: 45
+epochs: 5
+batch_size: 128
+
+# For int8 representative dataset (post-training quantization)
+rep_dataset_size: 1000
+
+# How many test samples to export for RTL smoke test
+export_test_count: 16
+
+# Where to put build artifacts
+build_dir: build/artifacts
